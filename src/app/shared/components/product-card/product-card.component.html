@@ -1,0 +1,25 @@
+<article class="card" [routerLink]="['/product', product.id]">
+  <div class="card-image-wrap">
+    <img [src]="product.image" [alt]="product.title" class="card-img" loading="lazy" />
+    <div class="card-overlay">
+      <span class="view-btn">View Details →</span>
+    </div>
+    <span class="card-badge">{{ product.category }}</span>
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title">{{ product.title }}</h3>
+
+    <div class="card-meta">
+      <div class="card-rating">
+        <div class="stars">
+          @for (i of stars; track i) {
+            <span class="star" [class]="starFill(i)">★</span>
+          }
+        </div>
+        <span class="rating-count">({{ product.rating.count }})</span>
+      </div>
+      <span class="card-price">{{ product.price | currency:'USD' }}</span>
+    </div>
+  </div>
+</article>

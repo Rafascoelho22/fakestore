@@ -1,0 +1,63 @@
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">New Season Collection</p>
+    <h1 class="hero-title">Discover <span>Premium</span><br>Products</h1>
+    <p class="hero-subtitle">Curated selection of top-quality items delivered to your door.</p>
+  </div>
+  <div class="hero-decoration">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="deco-circle c3"></div>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="shop-container">
+
+    <div class="filters">
+      <button
+        class="filter-chip"
+        [class.active]="activeCategory() === 'all'"
+        (click)="filterByCategory('all')">
+        All
+      </button>
+      @for (cat of categories(); track cat) {
+        <button
+          class="filter-chip"
+          [class.active]="activeCategory() === cat"
+          (click)="filterByCategory(cat)">
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="loading-grid">
+        @for (i of [1,2,3,4,5,6,7,8]; track i) {
+          <div class="skeleton-card">
+            <div class="skeleton-img"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line long"></div>
+              <div class="skeleton-line short"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (error()) {
+      <div class="error-state">
+        <span class="error-icon">⚠</span>
+        <p>{{ error() }}</p>
+      </div>
+    } @else {
+      <div class="products-count">
+        Showing <strong>{{ filteredProducts().length }}</strong> products
+      </div>
+      <div class="products-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    }
+
+  </div>
+</section>

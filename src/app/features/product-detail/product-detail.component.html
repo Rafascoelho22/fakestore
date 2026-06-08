@@ -1,0 +1,93 @@
+<div class="page-wrapper">
+  <div class="breadcrumb">
+    <a routerLink="/" class="breadcrumb-link">Shop</a>
+    <span class="breadcrumb-sep">/</span>
+    @if (product()) {
+      <span>{{ product()!.category }}</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">{{ product()!.title | slice:0:30 }}...</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading product...</p>
+    </div>
+  } @else if (product()) {
+    <div class="product-layout">
+
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <img [src]="product()!.image" [alt]="product()!.title" class="product-img" />
+        </div>
+        <div class="gallery-info">
+          <span class="info-chip">Free Returns</span>
+          <span class="info-chip">Secure Payment</span>
+          <span class="info-chip">Authentic Product</span>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <span class="product-category">{{ product()!.category }}</span>
+        <h1 class="product-title">{{ product()!.title }}</h1>
+
+        <div class="product-rating">
+          <div class="stars">
+            @for (i of stars; track i) {
+              <span class="star" [class]="starFill(i)">★</span>
+            }
+          </div>
+          <span class="rating-value">{{ product()!.rating.rate }}/5</span>
+          <span class="rating-count">{{ product()!.rating.count }} reviews</span>
+        </div>
+
+        <div class="product-price">
+          <span class="price-label">Price</span>
+          <span class="price-value">{{ product()!.price | currency:'USD' }}</span>
+        </div>
+
+        <div class="product-description">
+          <h3>Description</h3>
+          <p>{{ product()!.description }}</p>
+        </div>
+
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="meta-label">Product ID</span>
+            <span class="meta-value">#{{ product()!.id }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Category</span>
+            <span class="meta-value">{{ product()!.category }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Rating</span>
+            <span class="meta-value">{{ product()!.rating.rate }} ⭐ ({{ product()!.rating.count }} reviews)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Availability</span>
+            <span class="meta-value in-stock">✓ In Stock</span>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <button class="btn-primary" (click)="addToCart()" [class.success]="addedToCart()">
+            @if (addedToCart()) {
+              ✓ Added to Cart
+            } @else {
+              Add to Cart
+            }
+          </button>
+          <a routerLink="/" class="btn-secondary">Continue Shopping</a>
+        </div>
+      </div>
+
+    </div>
+  } @else {
+    <div class="error-state">
+      <p>Product not found.</p>
+      <a routerLink="/" class="btn-primary">Back to Shop</a>
+    </div>
+  }
+</div>

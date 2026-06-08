@@ -1,0 +1,79 @@
+<div class="auth-page">
+  <div class="auth-decoration">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <a routerLink="/" class="auth-brand">
+        <span>◈</span> LUXE<span class="accent">STORE</span>
+      </a>
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to your account to continue</p>
+    </div>
+
+    <div class="demo-banner">
+      <span class="demo-icon">💡</span>
+      <div>
+        <strong>Demo credentials pre-filled</strong>
+        <p>Username: <code>mor_2314</code> | Password: <code>83r5^_</code></p>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+      <div class="field">
+        <label class="field-label" for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          class="field-input"
+          formControlName="username"
+          placeholder="Enter your username"
+          [class.invalid]="form.get('username')?.invalid && form.get('username')?.touched"
+        />
+        @if (form.get('username')?.invalid && form.get('username')?.touched) {
+          <span class="field-error">Username is required</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            class="field-input"
+            formControlName="password"
+            placeholder="Enter your password"
+            [class.invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+          />
+          <button type="button" class="eye-btn" (click)="showPassword.set(!showPassword())">
+            {{ showPassword() ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+          <span class="field-error">Password is required</span>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="form-error">
+          <span>⚠</span> {{ error() }}
+        </div>
+      }
+
+      <button type="submit" class="submit-btn" [disabled]="loading() || form.invalid">
+        @if (loading()) {
+          <span class="btn-spinner"></span> Signing in...
+        } @else {
+          Sign In
+        }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      <a routerLink="/" class="auth-footer-link">← Back to Shop</a>
+    </p>
+  </div>
+</div>

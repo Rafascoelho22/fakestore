@@ -1,0 +1,121 @@
+<div class="profile-page">
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading profile...</p>
+    </div>
+  } @else if (user()) {
+    <div class="profile-container">
+
+      <div class="profile-sidebar">
+        <div class="avatar-wrap">
+          <div class="avatar">{{ user()!.name.firstname[0] }}{{ user()!.name.lastname[0] }}</div>
+          <div class="avatar-ring"></div>
+        </div>
+        <h2 class="profile-name">{{ user()!.name.firstname }} {{ user()!.name.lastname }}</h2>
+        <p class="profile-username">{{ '@' + user()!.username }}</p>
+        <span class="profile-badge">Member</span>
+
+        <nav class="sidebar-nav">
+          <a class="sidebar-link active">
+            <span>👤</span> Personal Info
+          </a>
+          <a class="sidebar-link" routerLink="/">
+            <span>🛍️</span> Continue Shopping
+          </a>
+          <button class="sidebar-link danger" (click)="logout()">
+            <span>🚪</span> Sign Out
+          </button>
+        </nav>
+      </div>
+
+      <div class="profile-main">
+        <div class="page-header">
+          <h1 class="page-title">My Profile</h1>
+          <p class="page-sub">Your account information</p>
+        </div>
+
+        <div class="info-cards">
+
+          <div class="info-card">
+            <div class="card-header">
+              <span class="card-icon">👤</span>
+              <h3>Personal Details</h3>
+            </div>
+            <div class="info-grid">
+              <div class="info-row">
+                <span class="info-label">First Name</span>
+                <span class="info-value">{{ user()!.name.firstname }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Last Name</span>
+                <span class="info-value">{{ user()!.name.lastname }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Username</span>
+                <span class="info-value">{{ user()!.username }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">User ID</span>
+                <span class="info-value">#{{ user()!.id }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-header">
+              <span class="card-icon">📧</span>
+              <h3>Contact Info</h3>
+            </div>
+            <div class="info-grid">
+              <div class="info-row full">
+                <span class="info-label">Email</span>
+                <span class="info-value">{{ user()!.email }}</span>
+              </div>
+              <div class="info-row full">
+                <span class="info-label">Phone</span>
+                <span class="info-value">{{ user()!.phone }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-header">
+              <span class="card-icon">📍</span>
+              <h3>Shipping Address</h3>
+            </div>
+            <div class="info-grid">
+              <div class="info-row full">
+                <span class="info-label">Street</span>
+                <span class="info-value">{{ user()!.address.street }}, {{ user()!.address.number }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">City</span>
+                <span class="info-value">{{ user()!.address.city }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">ZIP Code</span>
+                <span class="info-value">{{ user()!.address.zipcode }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Latitude</span>
+                <span class="info-value">{{ user()!.address.geolocation.lat }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Longitude</span>
+                <span class="info-value">{{ user()!.address.geolocation.long }}</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  } @else {
+    <div class="error-state">
+      <p>Failed to load profile.</p>
+      <a routerLink="/" class="btn-link">Back to Shop</a>
+    </div>
+  }
+</div>
