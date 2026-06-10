@@ -34,20 +34,17 @@ export class LoginComponent {
 
     this.auth.login({ username: username!, password: password! }).subscribe({
       next: () => {
-        // Fetch all users and find matching username
         this.auth.getUserByUsername(username!).subscribe({
           next: users => {
             const found = users.find(u => u.username === username);
-            if (found) {
-              this.auth.setUserId(found.id);
-            }
+            if (found) this.auth.setUserId(found.id);
             this.router.navigate(['/profile']);
           },
           error: () => this.router.navigate(['/profile'])
         });
       },
       error: () => {
-        this.error.set('Invalid username or password. Try: mor_2314 / 83r5^_');
+        this.error.set('Usuário ou senha inválidos. Tente: mor_2314 / 83r5^_');
         this.loading.set(false);
       }
     });

@@ -29,7 +29,7 @@ export class HomeComponent implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Failed to load products. Please try again.');
+        this.error.set('Falha ao carregar os produtos. Tente novamente.');
         this.loading.set(false);
       }
     });

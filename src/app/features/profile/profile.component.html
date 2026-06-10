@@ -2,7 +2,7 @@
   @if (loading()) {
     <div class="loading-state">
       <div class="spinner"></div>
-      <p>Loading profile...</p>
+      <p>Carregando perfil...</p>
     </div>
   } @else if (user()) {
     <div class="profile-container">
@@ -14,25 +14,25 @@
         </div>
         <h2 class="profile-name">{{ user()!.name.firstname }} {{ user()!.name.lastname }}</h2>
         <p class="profile-username">{{ '@' + user()!.username }}</p>
-        <span class="profile-badge">Member</span>
+        <span class="profile-badge">Membro</span>
 
         <nav class="sidebar-nav">
           <a class="sidebar-link active">
-            <span>👤</span> Personal Info
+            <span>👤</span> Meus Dados
           </a>
           <a class="sidebar-link" routerLink="/">
-            <span>🛍️</span> Continue Shopping
+            <span>🛍️</span> Continuar Comprando
           </a>
           <button class="sidebar-link danger" (click)="logout()">
-            <span>🚪</span> Sign Out
+            <span>🚪</span> Sair
           </button>
         </nav>
       </div>
 
       <div class="profile-main">
         <div class="page-header">
-          <h1 class="page-title">My Profile</h1>
-          <p class="page-sub">Your account information</p>
+          <h1 class="page-title">Meu Perfil</h1>
+          <p class="page-sub">Informações da sua conta</p>
         </div>
 
         <div class="info-cards">
@@ -40,23 +40,23 @@
           <div class="info-card">
             <div class="card-header">
               <span class="card-icon">👤</span>
-              <h3>Personal Details</h3>
+              <h3>Dados Pessoais</h3>
             </div>
             <div class="info-grid">
               <div class="info-row">
-                <span class="info-label">First Name</span>
+                <span class="info-label">Nome</span>
                 <span class="info-value">{{ user()!.name.firstname }}</span>
               </div>
               <div class="info-row">
-                <span class="info-label">Last Name</span>
+                <span class="info-label">Sobrenome</span>
                 <span class="info-value">{{ user()!.name.lastname }}</span>
               </div>
               <div class="info-row">
-                <span class="info-label">Username</span>
+                <span class="info-label">Usuário</span>
                 <span class="info-value">{{ user()!.username }}</span>
               </div>
               <div class="info-row">
-                <span class="info-label">User ID</span>
+                <span class="info-label">Código do Usuário</span>
                 <span class="info-value">#{{ user()!.id }}</span>
               </div>
             </div>
@@ -65,15 +65,15 @@
           <div class="info-card">
             <div class="card-header">
               <span class="card-icon">📧</span>
-              <h3>Contact Info</h3>
+              <h3>Contato</h3>
             </div>
             <div class="info-grid">
               <div class="info-row full">
-                <span class="info-label">Email</span>
+                <span class="info-label">E-mail</span>
                 <span class="info-value">{{ user()!.email }}</span>
               </div>
               <div class="info-row full">
-                <span class="info-label">Phone</span>
+                <span class="info-label">Telefone</span>
                 <span class="info-value">{{ user()!.phone }}</span>
               </div>
             </div>
@@ -82,19 +82,19 @@
           <div class="info-card">
             <div class="card-header">
               <span class="card-icon">📍</span>
-              <h3>Shipping Address</h3>
+              <h3>Endereço de Entrega</h3>
             </div>
             <div class="info-grid">
               <div class="info-row full">
-                <span class="info-label">Street</span>
+                <span class="info-label">Rua</span>
                 <span class="info-value">{{ user()!.address.street }}, {{ user()!.address.number }}</span>
               </div>
               <div class="info-row">
-                <span class="info-label">City</span>
+                <span class="info-label">Cidade</span>
                 <span class="info-value">{{ user()!.address.city }}</span>
               </div>
               <div class="info-row">
-                <span class="info-label">ZIP Code</span>
+                <span class="info-label">CEP</span>
                 <span class="info-value">{{ user()!.address.zipcode }}</span>
               </div>
               <div class="info-row">
@@ -114,8 +114,8 @@
     </div>
   } @else {
     <div class="error-state">
-      <p>Failed to load profile.</p>
-      <a routerLink="/" class="btn-link">Back to Shop</a>
+      <p>Não foi possível carregar o perfil.</p>
+      <a routerLink="/" class="btn-link">Voltar à Loja</a>
     </div>
   }
 </div>

@@ -1,8 +1,8 @@
 <section class="hero">
   <div class="hero-content">
-    <p class="hero-eyebrow">New Season Collection</p>
-    <h1 class="hero-title">Discover <span>Premium</span><br>Products</h1>
-    <p class="hero-subtitle">Curated selection of top-quality items delivered to your door.</p>
+    <p class="hero-eyebrow">Nova Coleção da Temporada</p>
+    <h1 class="hero-title">Descubra Produtos <span>Premium</span></h1>
+    <p class="hero-subtitle">Uma seleção curada de itens de alta qualidade entregues na sua porta.</p>
   </div>
   <div class="hero-decoration">
     <div class="deco-circle c1"></div>
@@ -19,7 +19,7 @@
         class="filter-chip"
         [class.active]="activeCategory() === 'all'"
         (click)="filterByCategory('all')">
-        All
+        Todos
       </button>
       @for (cat of categories(); track cat) {
         <button
@@ -50,7 +50,7 @@
       </div>
     } @else {
       <div class="products-count">
-        Showing <strong>{{ filteredProducts().length }}</strong> products
+        Exibindo <strong>{{ filteredProducts().length }}</strong> produtos
       </div>
       <div class="products-grid">
         @for (product of filteredProducts(); track product.id) {
